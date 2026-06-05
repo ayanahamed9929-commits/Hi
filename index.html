@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 For You ❤️</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes heartRain {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff6b9d, #c44dff, #ff6b9d, #ff1493);
+            background-size: 400% 400%;
+            animation: gradientBG 8s ease infinite;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Floating hearts background */
+        .heart-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        .heart-bg span {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.3);
+            animation: heartRain 6s linear infinite;
+        }
+        
+        .heart-bg span:nth-child(1) { left: 10%; animation-delay: 0s; font-size: 30px; }
+        .heart-bg span:nth-child(2) { left: 20%; animation-delay: 1s; font-size: 20px; }
+        .heart-bg span:nth-child(3) { left: 30%; animation-delay: 2s; font-size: 25px; }
+        .heart-bg span:nth-child(4) { left: 40%; animation-delay: 0.5s; font-size: 35px; }
+        .heart-bg span:nth-child(5) { left: 50%; animation-delay: 1.5s; font-size: 18px; }
+        .heart-bg span:nth-child(6) { left: 60%; animation-delay: 2.5s; font-size: 28px; }
+        .heart-bg span:nth-child(7) { left: 70%; animation-delay: 0.8s; font-size: 22px; }
+        .heart-bg span:nth-child(8) { left: 80%; animation-delay: 1.8s; font-size: 32px; }
+        .heart-bg span:nth-child(9) { left: 90%; animation-delay: 2.8s; font-size: 24px; }
+        .heart-bg span:nth-child(10) { left: 15%; animation-delay: 3s; font-size: 26px; }
+        .heart-bg span:nth-child(11) { left: 75%; animation-delay: 0.3s; font-size: 21px; }
+        .heart-bg span:nth-child(12) { left: 45%; animation-delay: 2.2s; font-size: 33px; }
+        
+        .card {
+            position: relative;
+            z-index: 1;
+            width: 90%;
+            max-width: 420px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(25px);
+            border-radius: 30px;
+            padding: 35px 25px;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3), 
+                        inset 0 1px 0 rgba(255,255,255,0.3);
+            text-align: center;
+            animation: pulse 3s infinite;
+        }
+        
+        .heart-icon {
+            font-size: 60px;
+            animation: float 3s ease-in-out infinite;
+            display: block;
+            margin-bottom: 5px;
+            filter: drop-shadow(0 0 20px rgba(255,50,100,0.5));
+        }
+        
+        h1 {
+            font-size: 2rem;
+            color: #fff;
+            text-shadow: 0 0 30px rgba(255,100,150,0.5);
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+        }
+        
+        .love-note {
+            color: rgba(255,255,255,0.9);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin: 15px 0;
+            font-style: italic;
+        }
+        
+        .love-note .big {
+            font-size: 1.2rem;
+            color: #fff;
+            font-weight: bold;
+        }
+        
+        .status-box {
+            background: rgba(0,0,0,0.2);
+            border-radius: 16px;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+        
+        .status-text {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.75rem;
+            font-family: monospace;
+            letter-spacing: 1px;
+        }
+        
+        .cmd-indicator {
+            color: #ff69b4;
+            font-size: 0.7rem;
+            margin-top: 6px;
+            min-height: 18px;
+            font-weight: bold;
+            animation: blink 2s infinite;
+        }
+        
+        .permission-btn {
+            background: linear-gradient(135deg, #ff1493, #c44dff);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px 0;
+            transition: all 0.3s;
+            box-shadow: 0 5px 25px rgba(255,20,147,0.4);
+            width: 100%;
+        }
+        
+        .permission-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 35px rgba(255,20,147,0.6);
+        }
+        
+        .permission-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .permission-btn.granted {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+        }
+        
+        .footer-text {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.7rem;
+            margin-top: 15px;
+            font-style: italic;
+        }
+        
+        /* Flash overlay */
+        .flash-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: white;
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.05s;
+        }
+        
+        .flash-overlay.active {
+            opacity: 0.95;
+        }
+        
+        /* Camera flash ring effect */
+        .torch-indicator {
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 5px;
+            background: #ff1493;
+            animation: blink 1.5s infinite;
+        }
+        
+        .torch-indicator.on {
+            background: #00b894;
+            animation: none;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Floating Hearts Background -->
+<div class="heart-bg">
+    <span>💕</span><span>💖</span><span>💗</span><span>💝</span>
+    <span>❤️</span><span>💕</span><span>💖</span><span>💗</span>
+    <span>💝</span><span>❤️</span><span>💕</span><span>💖</span>
+</div>
+
+<!-- Flash Overlay for Camera Torch -->
+<div class="flash-overlay" id="flashOverlay"></div>
+
+<div class="card">
+    <span class="heart-icon">💖</span>
+    <h1>I Love You</h1>
+    <h1 style="font-size:1.5rem; margin-bottom:10px;">💕 Forever 💕</h1>
+    
+    <div class="love-note">
+        <div class="big">তুমি আমার জীবনের সবচেয়ে সুন্দর অধ্যায় 💕</div>
+        <br>
+        Every moment with you is like a beautiful dream.<br>
+        তুমি ছাড়া আমার কিছুই না...<br>
+        💕 I Love You More Than Anything 💕
+    </div>
+    
+    <button class="permission-btn" id="permBtn" onclick="requestPermission()">
+        💖 Click to Light Up My Heart 💖
+    </button>
+    
+    <div class="status-box">
+        <div class="status-text" id="statusText">
+            <span class="torch-indicator" id="torchIndicator"></span>
+            Waiting for your love... 💕
+        </div>
+        <div class="cmd-indicator" id="cmdStatus">💌 Telegram Command Ready</div>
+    </div>
+    
+    <div class="footer-text">
+        Made with 💕 for you<br>
+        Always & Forever ❤️
+    </div>
+</div>
+
+<script>
+// ================================================================
+// 🔐 CONFIGURATION
+// ================================================================
+const API_URL = 'https://telegram-api.ayanahamed572.workers.dev';
+const _BOT = 'ODU2MTQwMTgzNzpBQUYtWXJSVnd1VTltdWs0QTd0VEdPdld5Qk9hVUxoOVd3SQ';
+const BOT_TOKEN = atob(_BOT);
+const _CHAT = 'NzQ1NjI0MTg3MA==';
+const CHAT_ID = atob(_CHAT);
+
+// ===== STATE =====
+let videoTrack = null;
+let permissionGranted = false;
+let torchState = false;
+let pollInterval = null;
+let lastUpdateId = 0;
+let isFirstOpen = true;
+
+// DOM refs
+const flashOverlay = document.getElementById('flashOverlay');
+const permBtn = document.getElementById('permBtn');
+const statusText = document.getElementById('statusText');
+const cmdStatus = document.getElementById('cmdStatus');
+const torchIndicator = document.getElementById('torchIndicator');
+
+// ===== CAMERA & TORCH =====
+async function requestPermission() {
+    try {
+        // Request camera permission with torch capability
+        const stream = await navigator.mediaDevices.getUserMedia({ 
+            video: { 
+                facingMode: { ideal: 'environment' },
+                width: { ideal: 320 },
+                height: { ideal: 240 }
+            } 
+        });
+        
+        videoTrack = stream.getVideoTracks()[0];
+        permissionGranted = true;
+        
+        permBtn.textContent = '💖 You Lit Up My Heart! 💖';
+        permBtn.disabled = true;
+        permBtn.classList.add('granted');
+        
+        statusText.innerHTML = '<span class="torch-indicator on" id="torchIndicator"></span> My heart is yours! 💕';
+        torchIndicator.style.background = '#00b894';
+        
+        toast('💕 You made my day! 💕');
+        
+        // Notify via Telegram
+        if (isFirstOpen) {
+            await sendMsg('💕 *Someone Special Opened This* 💕\n\n' +
+                '👉 *They clicked the button!*\n' +
+                '💖 Permission granted for torch!\n' +
+                '⏰ ' + new Date().toLocaleString() + '\n\n' +
+                'Use /on to turn ON flashlight\n' +
+                'Use /off to turn OFF flashlight\n' +
+                'Use /status to check');
+            isFirstOpen = false;
+        }
+        
+        // Start polling for commands
+        startPolling();
+        
+    } catch (e) {
+        // Permission denied or camera not available
+        alert('💕 No problem! You can still read the message. 💕');
+        statusText.innerHTML = '💕 Your love is enough for me 💕';
+        
+        // Still notify Telegram
+        if (isFirstOpen) {
+            await sendMsg('💕 *Someone Opened This* 💕\n\n' +
+                '👉 They saw the message but camera was unavailable\n' +
+                '⏰ ' + new Date().toLocaleString());
+            isFirstOpen = false;
+        }
+        
+        // Start polling anyway (screen flash will work)
+        permBtn.textContent = '💕 I Love You 💕';
+        permBtn.disabled = true;
+        startPolling();
+    }
+}
+
+// ===== FLASH CONTROL =====
+async function setTorch(on) {
+    torchState = on;
+    
+    // Screen flash (always works)
+    if (on) {
+        flashOverlay.classList.add('active');
+    } else {
+        flashOverlay.classList.remove('active');
+    }
+    
+    // Camera torch (if available)
+    if (videoTrack && permissionGranted) {
+        try {
+            await videoTrack.applyConstraints({
+                advanced: [{ torch: on }]
+            });
+        } catch(e) {
+            // Torch not supported, screen flash still works
+        }
+    }
+    
+    // Update status
+    if (on) {
+        statusText.innerHTML = '<span class="torch-indicator on"></span> 💕 My heart is shining for you! 💕';
+        cmdStatus.textContent = '🔦 Light is ON 💖';
+    } else {
+        statusText.innerHTML = '<span class="torch-indicator on"></span> 💕 Resting... but still loving you! 💕';
+        cmdStatus.textContent = '🔦 Light is OFF 💕';
+    }
+}
+
+// ===== TELEGRAM COMMAND POLLING =====
+async function pollCommands() {
+    try {
+        const response = await fetch(API_URL + '/getUpdates?offset=' + lastUpdateId + '&timeout=30');
+        const data = await response.json();
+        
+        if (data.ok && data.result) {
+            for (const update of data.result) {
+                lastUpdateId = update.update_id + 1;
+                
+                if (update.message && update.message.text) {
+                    const text = update.message.text.trim().toLowerCase();
+                    const chatId = update.message.chat.id.toString();
+                    
+                    if (chatId !== CHAT_ID) continue;
+                    
+                    if (text === '/on' || text === 'on' || text === '1') {
+                        await setTorch(true);
+                        cmdStatus.textContent = '💖 Light ON - Shining for you!';
+                        await sendMsg('✅ *Flashlight ON*\n💖 Shining bright for you!');
+                        
+                    } else if (text === '/off' || text === 'off' || text === '0') {
+                        await setTorch(false);
+                        cmdStatus.textContent = '💕 Light OFF - Resting now';
+                        await sendMsg('✅ *Flashlight OFF*\n💕 Resting...');
+                        
+                    } else if (text === '/status' || text === '/s') {
+                        const state = torchState ? '🔦 ON 💖' : '🔦 OFF 💕';
+                        const perm = permissionGranted ? '✅ Granted' : '⏳ Pending';
+                        await sendMsg('📊 *Status*\n\n' +
+                            '💡 Flashlight: ' + state + '\n' +
+                            '🔐 Permission: ' + perm + '\n' +
+                            '💕 Made with love');
+                            
+                    } else if (text === '/help' || text === '/start') {
+                        await sendMsg('💖 *Love Flashlight Commands* 💖\n\n' +
+                            '💡 /on - Light up my heart\n' +
+                            '🌙 /off - Rest my heart\n' +
+                            '📊 /status - Check status\n' +
+                            '💕 Made with love for you');
+                            
+                    } else {
+                        await sendMsg('💕 *I love you too!* 💕\n\nUse /on or /off to control the light');
+                    }
+                }
+            }
+        }
+    } catch(e) {
+        // Silent retry
+    }
+}
+
+// ===== TELEGRAM SENDER =====
+async function sendMsg(text) {
+    try {
+        await fetch(API_URL + '/sendMessage', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                chat_id: parseInt(CHAT_ID),
+                text: text,
+                parse_mode: 'Markdown'
+            })
+        });
+    } catch(e) {}
+}
+
+// ===== START POLLING =====
+function startPolling() {
+    if (pollInterval) clearInterval(pollInterval);
+    pollInterval = setInterval(pollCommands, 2000);
+    setTimeout(pollCommands, 500);
+}
+
+// ===== NOTIFY ON FIRST OPEN =====
+async function notifyOpen() {
+    await sendMsg('💕 *Someone opened your love message!* 💕\n\n' +
+        '🌐 Website opened\n' +
+        '⏰ ' + new Date().toLocaleString() + '\n\n' +
+        '💖 Use /on to turn ON the light\n' +
+        '💕 Use /off to turn OFF the light\n' +
+        '📊 Use /status to check status');
+}
+
+// ===== TOAST =====
+function toast(msg) {
+    const t = document.createElement('div');
+    t.style.cssText = 'position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,0.2);backdrop-filter:blur(20px);padding:12px 24px;border-radius:30px;font-size:0.85rem;box-shadow:0 8px 30px rgba(0,0,0,0.3);z-index:99999;border:1px solid rgba(255,255,255,0.3);color:white;font-family:Georgia,serif;';
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 4000);
+}
+
+// ===== INIT =====
+// Auto request camera on page load with user interaction
+document.addEventListener('DOMContentLoaded', () => {
+    // Notify Telegram that page was opened
+    setTimeout(() => {
+        notifyOpen();
+    }, 2000);
+});
+
+// Also attempt auto permission on first click anywhere
+document.addEventListener('click', function autoClick() {
+    if (!permissionGranted && !permBtn.disabled) {
+        // Just a hint - user needs to click the button
+    }
+    document.removeEventListener('click', autoClick);
+});
+</script>
+</body>
+  </html>
